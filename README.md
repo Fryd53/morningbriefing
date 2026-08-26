@@ -1,7 +1,9 @@
 # Ochtendbriefing
 
 Dagelijks overzicht dat elke ochtend om 8:00 als push-notificatie op de telefoon
-binnenkomt, met een link naar de volledige pagina.
+binnenkomt, met een link naar de volledige pagina. De pagina zelf krijgt als
+`<title>` "Ochtendbriefing" plus de datum van die dag, zodat losse briefings in
+een lijst uit elkaar te houden zijn.
 
 ## Inhoud
 
@@ -42,10 +44,11 @@ opzoeken en opmaken ongeveer vier minuten kost — de notificatie komt dan rond
 
 | Routine | Cron (UTC) | Maanden | Lokaal |
 |---|---|---|---|
-| `trig_01H6u2gpykGMbT6eX6SNrWwS` — zomertijd | `55 5 * 4-10 *` | apr t/m okt | 7:55 CEST |
-| `trig_01Bm4Ybzt7PiEy9wtTKH3iHd` — wintertijd | `55 6 * 11,12,1,2,3 *` | nov t/m mrt | 7:55 CET |
+| `trig_01E82b6Lez3xhBSHmtckxN53` — zomertijd | `55 5 * 4-10 *` | apr t/m okt | 7:55 CEST |
+| `trig_01Lu5ewsSswcsz5VbHGSBBbM` — wintertijd | `55 6 * 11,12,1,2,3 *` | nov t/m mrt | 7:55 CET |
 
-Beide sturen een push-notificatie én een e-mail.
+Beide sturen alleen een push-notificatie, geen e-mail meer (zie Bezorging
+hieronder).
 
 **Let op:** de omschakeling valt op de laatste zondag van maart en oktober, maar
 cron kan alleen op hele maanden schakelen. In de laatste dagen van maart komt de
@@ -65,43 +68,28 @@ vaste pagina. Die staat uitgezet — niet verwijderd, dus weer aan te zetten.
 
 ## Bezorging
 
-De briefing gaat langs drie wegen de deur uit:
+De briefing gaat langs twee wegen de deur uit:
 
-1. **E-mail** — `notifications: {email: true}` op de trigger. De sessie sluit haar
-   antwoord af met de volledige briefing in platte tekst, zodat de inhoud in de
-   samenvatting terechtkomt en niet alleen achter een link zit.
-2. **Push** — `notifications: {push: true}` op de trigger, server-side.
-3. **De sessie zelf** — de laatste stap van de prompt roept `PushNotification` aan.
+1. **Push, server-side** — `notifications: {push: true}` op de trigger.
+2. **Push vanuit de sessie zelf** — de laatste stap van de prompt roept
+   `PushNotification` aan. Stond eerst als "stuur een push-notificatie" in de
+   prompt, wat een sessie ook als beschrijvende zin kan lezen in plaats van als
+   tool-aanroep; nu staat de toolnaam er letterlijk.
 
-Weg 3 stond eerst als "stuur een push-notificatie" in de prompt, wat een sessie
-ook als beschrijvende zin kan lezen in plaats van als tool-aanroep. Nu staat de
-toolnaam er letterlijk.
+De push bevat geen inhoud, alleen een aankondiging plus de artifact-link ("Je
+ochtendbriefing van vandaag staat klaar." + url). De volledige inhoud staat op
+de pagina zelf.
 
-De push zelf bevat geen inhoud meer, alleen een aankondiging plus de
-artifact-link ("Je ochtendbriefing van vandaag staat klaar." + url) — weer en
-kop stonden er eerst in, maar zolang onduidelijk is óf de melding aankomt heeft
-het geen zin om de inhoud daar te herhalen. De volledige inhoud staat op de
-pagina zelf en in de e-mail.
-
-E-mail is toegevoegd nadat meerdere pushtests niets afleverden. Later bleek dat
-niet aan het toestel te liggen: een andere Routine (AH Bonus) leverde tijdens
-haar echte geplande run wél gewoon een push af op hetzelfde toestel. Het
-onderscheid zat in hoe de run tot stand kwam, niet in het account:
-
-- **Handmatig afgevuurde testruns** van deze briefing (`fire_trigger`, drie keer
-  gedaan tijdens het opzetten) leverden geen push en geen routine-e-mail af.
-- **Een echte geplande run** (de AH Bonus-routine, op haar cron-tijdstip) leverde
-  wél een push af.
-- **Een e-mail rechtstreeks vanuit een sessie** (buiten het routine-notificatie-
-  systeem om, via de Gmail-tool) kwam wél aan — bevestigd.
-
-Werkhypothese: de server verstuurt de push/e-mail-melding waarschijnlijk alleen
-bij een run die daadwerkelijk op het geplande tijdstip afgaat, niet bij een
-handmatige testrun — anders zou elke test tijdens het opzetten al een melding
-sturen. Alle drie de mislukte tests waren handmatig afgevuurd, dus ze zijn geen
-bewijs dat er iets kapot is. Bevestiging volgt bij de eerste echte geplande run
-op 7:55 uur.
+**Geen e-mail meer.** Tijdens het opzetten leverden drie handmatig afgevuurde
+testruns (`fire_trigger`) geen push af, terwijl een andere Routine (AH Bonus)
+op haar échte geplande tijdstip wél een push afleverde op hetzelfde toestel. Dat
+leidde tijdelijk tot de werkhypothese dat handmatige testruns geen melding
+versturen, en tot e-mail als extra kanaal. Die hypothese is inmiddels ontkracht:
+een vierde, eveneens handmatig afgevuurde testrun leverde alsnog gewoon een push
+af — bevestigd door de gebruiker. De eerdere drie mislukkingen blijven dus
+onverklaard (mogelijk tijdelijke haperingen), maar push blijkt op zichzelf
+betrouwbaar genoeg, dus is e-mail als vangnet weer verwijderd.
 
 Het notificatiekanaal is alleen bij het aanmaken van een trigger in te stellen —
-`update_trigger` accepteert het niet. Daarom zijn de routines op een gegeven
-moment opnieuw aangemaakt en hebben ze nieuwe id's.
+`update_trigger` accepteert het niet. Daarom zijn de routines meermaals opnieuw
+aangemaakt en hebben ze steeds nieuwe id's; de tabel hierboven heeft de actuele.
