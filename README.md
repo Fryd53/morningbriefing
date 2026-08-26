@@ -9,6 +9,22 @@ binnenkomt, met een link naar de volledige pagina.
    en zon, getekend als temperatuurverloop over ochtend, middag en avond.
 2. **Vijf korte nieuwsberichten**, één per thema, in deze volgorde:
    economie · geopolitiek · politiek · wereldnieuws · landelijk nieuws.
+3. **Een feitje van de dag**, onderaan de pagina.
+
+Het feitje rouleert over vijf vakgebieden. Een verse sessie weet niet welk thema
+gisteren aan de beurt was, dus het thema volgt uit de datum in plaats van uit
+geheugen — de dag van de maand modulo 5:
+
+| Rest | Thema |
+|---|---|
+| 0 | economie |
+| 1 | geschiedenis |
+| 2 | geopolitiek |
+| 3 | aardrijkskunde |
+| 4 | politiek |
+
+Aan het einde van een maand met 31 dagen komt hetzelfde thema twee dagen achter
+elkaar terug (31 en 1 geven allebei rest 1). Het feit zelf verschilt dan wel.
 
 ## Hoe het draait
 
@@ -36,4 +52,11 @@ vroeg. Dat is met de hand recht te zetten door de maandvelden in die week om te
 wisselen.
 
 `brief-voorbeeld.html` is de briefing van 26 augustus 2026, bewaard als
-referentie voor de opmaak.
+referentie voor de opmaak. Die dateert van vóór het feitje van de dag, dus die
+sectie ontbreekt er nog in.
+
+## Uitgezette Routine
+
+`trig_01Tef4sCdDjHCN9CcsfKuWQt` ("Morning news brief", dagelijks 9:00) is de
+voorganger van deze briefing: drie categorieën, geen weer, publiceerde naar een
+vaste pagina. Die staat uitgezet — niet verwijderd, dus weer aan te zetten.
