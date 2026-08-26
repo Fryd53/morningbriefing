@@ -62,3 +62,72 @@ sectie ontbreekt er nog in.
 `trig_01Tef4sCdDjHCN9CcsfKuWQt` ("Morning news brief", dagelijks 9:00) is de
 voorganger van deze briefing: drie categorieën, geen weer, publiceerde naar een
 vaste pagina. Die staat uitgezet — niet verwijderd, dus weer aan te zetten.
+
+---
+
+# AH Bonus-overzicht
+
+Wekelijks overzicht van de beste Bonus-aanbiedingen van Albert Heijn, elke
+maandagochtend rond 8:20 als push-notificatie, met een link naar de volledige
+pagina. De bonusweek van AH loopt van maandag tot en met zondag, dus maandag is
+de eerste dag van de nieuwe folder.
+
+## De winkel
+
+Het overzicht is toegespitst op **AH Damstraat 37 in Utrecht** (winkelnummer
+1320, `ah.nl/winkels/nederland/utrecht/damstraat-37/1320`), open ma t/m za
+08:00–22:00 en zo 10:00–21:00. Let op: de Damstraat waar deze AH aan ligt is de
+Utrechtse, niet de Amsterdamse — op Damstraat 37 in Amsterdam zit geen Albert
+Heijn.
+
+Dit is een stadswinkel met een smaller assortiment dan een AH XL, dus krijgt
+elke deal een beschikbaarheidslabel:
+
+| Label | Betekenis |
+|---|---|
+| Ligt er | Regulier assortiment: vers, zuivel, brood, basiskruidenierswaren |
+| Wisselend | Grote merkverpakkingen, specialistischer of seizoensgebonden |
+| Waarschijnlijk niet | Voordeelshop en non-food, XL- en bulkverpakkingen, kratten, apparaten |
+
+Deals die in deze winkel vrijwel zeker niet liggen komen apart onderaan te
+staan, zodat duidelijk is dat ze bewust zijn afgevallen.
+
+## Inhoud
+
+Acht tot twaalf deals, sterkste bovenaan, gewogen op de werkelijke korting
+(doorgerekend naar prijs per kilo, liter of stuk), of het een product is dat je
+in een gewone week ook koopt, houdbaarheid, en of de prijs deze week uniek is.
+Elke deal noemt zijn bron als link. Prijzen worden nooit geschat: wat niet in
+een bron staat, gaat er niet in.
+
+## Hoe het draait
+
+Net als de ochtendbriefing draait dit niet op code in deze repo maar op een
+Routine op claude.ai, die maandagochtend een verse sessie start. Zelfde
+zomer-/wintertijdtruc, want cron draait op UTC.
+
+| Routine | Cron (UTC) | Maanden | Lokaal |
+|---|---|---|---|
+| `trig_01Su4HcPXdyAfxequ7LEdh9W` — zomertijd | `20 6 * 4-10 1` | apr t/m okt | ma 8:20 CEST |
+| `trig_01Wv8VsD6tuN3FjuRcMSYXxf` — wintertijd | `20 7 * 11,12,1,2,3 1` | nov t/m mrt | ma 8:20 CET |
+
+Beide sturen een push-notificatie met de twee of drie sterkste deals. Dezelfde
+kanttekening als bij de briefing geldt hier: in de laatste dagen van maart komt
+het overzicht een uur te laat en in de laatste dagen van oktober een uur te
+vroeg.
+
+## Openstaand: ah.nl zit achter het egress-beleid
+
+Het netwerkbeleid van de omgeving (`env_01JdQWL1HZu8jGowXscNbha1`) laat alleen
+GitHub en de pakketregisters door. Zowel `www.ah.nl` als `api.ah.nl` geeft 403
+op CONNECT, en de folder-sites (folderz.nl, foldersnl.com, folderweek.nl,
+supermarktaanbiedingen.com, dealhunter4u.nl) net zo. WebSearch werkt wel, maar
+de zoekresultaten noemen alleen de looptijd van de folder — niet de producten
+en prijzen erin.
+
+Zolang dat zo blijft, publiceert de routine bewust een korte, eerlijke pagina
+die zegt dat er geen aanbiedingen te bevestigen waren, met een link naar
+`ah.nl/bonus`. Het overzicht wordt pas echt bruikbaar als het netwerkbeleid van
+de omgeving `www.ah.nl` toelaat (en bij voorkeur ook één folder-site als
+achtervang). Zie de documentatie over netwerkbeleid voor omgevingen:
+https://code.claude.com/docs/en/claude-code-on-the-web
