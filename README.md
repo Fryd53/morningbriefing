@@ -13,7 +13,7 @@ binnenkomt, met een link naar de volledige pagina.
 
 Het feitje rouleert over vijf vakgebieden. Een verse sessie weet niet welk thema
 gisteren aan de beurt was, dus het thema volgt uit de datum in plaats van uit
-geheugen — de dag van de maand modulo 5:
+geheugen — het dagnummer in het jaar modulo 5:
 
 | Rest | Thema |
 |---|---|
@@ -23,8 +23,10 @@ geheugen — de dag van de maand modulo 5:
 | 3 | aardrijkskunde |
 | 4 | politiek |
 
-Aan het einde van een maand met 31 dagen komt hetzelfde thema twee dagen achter
-elkaar terug (31 en 1 geven allebei rest 1). Het feit zelf verschilt dan wel.
+Een gewoon jaar telt 365 dagen, precies deelbaar door 5, dus de rotatie loopt
+zonder onderbreking door over de jaarwisseling. Alleen na een schrikkeljaar komt
+hetzelfde thema twee ochtenden achter elkaar terug (31 december is dan dag 366,
+en 1 januari weer dag 1 — allebei rest 1). Dat gebeurt eens in de vier jaar.
 
 ## Hoe het draait
 
