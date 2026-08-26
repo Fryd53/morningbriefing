@@ -62,3 +62,20 @@ sectie ontbreekt er nog in.
 `trig_01Tef4sCdDjHCN9CcsfKuWQt` ("Morning news brief", dagelijks 9:00) is de
 voorganger van deze briefing: drie categorieën, geen weer, publiceerde naar een
 vaste pagina. Die staat uitgezet — niet verwijderd, dus weer aan te zetten.
+
+## Push-notificatie
+
+De melding loopt langs twee wegen, en beide zijn ingeschakeld:
+
+1. **De routine zelf** — `notifications: {push: true}` op de trigger. Die stuurt
+   server-side een melding als een run klaar is.
+2. **De sessie zelf** — de laatste stap van de prompt roept de tool
+   `PushNotification` aan met het weer en de belangrijkste kop.
+
+Weg 2 stond eerst als "stuur een push-notificatie" in de prompt, wat een sessie
+ook als beschrijvende zin kan lezen in plaats van als tool-aanroep. Nu staat de
+toolnaam er letterlijk, met de opdracht om het te melden als de tool ontbreekt.
+
+Push naar de telefoon vereist dat de Claude-app is geïnstalleerd, meldingen
+aanstaan en Remote Control verbonden is. Zonder die drie komt de briefing wel op
+de artifact-pagina, maar niet op het toestel.
