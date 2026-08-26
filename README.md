@@ -17,15 +17,23 @@ De briefing wordt niet door code in deze repo gegenereerd, maar door een Routine
 nieuws en weer op via websearch, rendert de pagina met de `morning` skill en
 stuurt daarna de push-notificatie.
 
-| | |
-|---|---|
-| Trigger-ID | `trig_01Suh6DcBCSW6btd8yMFCVKK` |
-| Naam | Ochtendbriefing 08:00 |
-| Cron | `0 6 * * *` (UTC) |
-| Notificatie | push |
+Cron draait op UTC en kent geen zomer- en wintertijd, dus het zijn twee Routines
+die elkaar afwisselen per maand. Ze starten om 7:55 lokale tijd, omdat het
+opzoeken en opmaken ongeveer vier minuten kost — de notificatie komt dan rond
+8:00 binnen.
 
-Cron draait op UTC, dus `06:00 UTC` is 8:00 in de zomertijd. In de wintertijd
-komt de briefing daardoor om 7:00 binnen; zet de cron dan op `0 7 * * *`.
+| Routine | Cron (UTC) | Maanden | Lokaal |
+|---|---|---|---|
+| `trig_01Suh6DcBCSW6btd8yMFCVKK` — zomertijd | `55 5 * 4-10 *` | apr t/m okt | 7:55 CEST |
+| `trig_01WnaE7SuNRv31DVeRVbNmu8` — wintertijd | `55 6 * 11,12,1,2,3 *` | nov t/m mrt | 7:55 CET |
+
+Beide sturen een push-notificatie.
+
+**Let op:** de omschakeling valt op de laatste zondag van maart en oktober, maar
+cron kan alleen op hele maanden schakelen. In de laatste dagen van maart komt de
+briefing daardoor een uur te laat, en in de laatste dagen van oktober een uur te
+vroeg. Dat is met de hand recht te zetten door de maandvelden in die week om te
+wisselen.
 
 `brief-voorbeeld.html` is de briefing van 26 augustus 2026, bewaard als
 referentie voor de opmaak.
