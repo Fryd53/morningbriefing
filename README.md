@@ -83,13 +83,25 @@ kop stonden er eerst in, maar zolang onduidelijk is óf de melding aankomt heeft
 het geen zin om de inhoud daar te herhalen. De volledige inhoud staat op de
 pagina zelf en in de e-mail.
 
-E-mail is toegevoegd omdat push in de praktijk niets afleverde. Een testmelding
-rechtstreeks vanuit een interactieve sessie kwam evenmin aan, terwijl de aanvraag
-wel werd geaccepteerd (`Mobile push requested`). Het probleem zit dus niet in deze
-routine maar in de aflevering naar het toestel: de Claude-app moet geïnstalleerd
-zijn en ingelogd op hetzelfde account, meldingen moeten aanstaan, en Remote
-Control moet verbonden zijn. Dat is niet vanuit een sessie te repareren.
+E-mail is toegevoegd nadat meerdere pushtests niets afleverden. Later bleek dat
+niet aan het toestel te liggen: een andere Routine (AH Bonus) leverde tijdens
+haar echte geplande run wél gewoon een push af op hetzelfde toestel. Het
+onderscheid zat in hoe de run tot stand kwam, niet in het account:
+
+- **Handmatig afgevuurde testruns** van deze briefing (`fire_trigger`, drie keer
+  gedaan tijdens het opzetten) leverden geen push en geen routine-e-mail af.
+- **Een echte geplande run** (de AH Bonus-routine, op haar cron-tijdstip) leverde
+  wél een push af.
+- **Een e-mail rechtstreeks vanuit een sessie** (buiten het routine-notificatie-
+  systeem om, via de Gmail-tool) kwam wél aan — bevestigd.
+
+Werkhypothese: de server verstuurt de push/e-mail-melding waarschijnlijk alleen
+bij een run die daadwerkelijk op het geplande tijdstip afgaat, niet bij een
+handmatige testrun — anders zou elke test tijdens het opzetten al een melding
+sturen. Alle drie de mislukte tests waren handmatig afgevuurd, dus ze zijn geen
+bewijs dat er iets kapot is. Bevestiging volgt bij de eerste echte geplande run
+op 7:55 uur.
 
 Het notificatiekanaal is alleen bij het aanmaken van een trigger in te stellen —
-`update_trigger` accepteert het niet. Daarom zijn de routines opnieuw aangemaakt
-en hebben ze nieuwe id's.
+`update_trigger` accepteert het niet. Daarom zijn de routines op een gegeven
+moment opnieuw aangemaakt en hebben ze nieuwe id's.
