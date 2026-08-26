@@ -77,6 +77,12 @@ Weg 3 stond eerst als "stuur een push-notificatie" in de prompt, wat een sessie
 ook als beschrijvende zin kan lezen in plaats van als tool-aanroep. Nu staat de
 toolnaam er letterlijk.
 
+De push zelf bevat geen inhoud meer, alleen een aankondiging plus de
+artifact-link ("Je ochtendbriefing van vandaag staat klaar." + url) — weer en
+kop stonden er eerst in, maar zolang onduidelijk is óf de melding aankomt heeft
+het geen zin om de inhoud daar te herhalen. De volledige inhoud staat op de
+pagina zelf en in de e-mail.
+
 E-mail is toegevoegd omdat push in de praktijk niets afleverde. Een testmelding
 rechtstreeks vanuit een interactieve sessie kwam evenmin aan, terwijl de aanvraag
 wel werd geaccepteerd (`Mobile push requested`). Het probleem zit dus niet in deze
