@@ -119,15 +119,32 @@ vroeg.
 ## Openstaand: ah.nl zit achter het egress-beleid
 
 Het netwerkbeleid van de omgeving (`env_01JdQWL1HZu8jGowXscNbha1`) laat alleen
-GitHub en de pakketregisters door. Zowel `www.ah.nl` als `api.ah.nl` geeft 403
-op CONNECT, en de folder-sites (folderz.nl, foldersnl.com, folderweek.nl,
-supermarktaanbiedingen.com, dealhunter4u.nl) net zo. WebSearch werkt wel, maar
-de zoekresultaten noemen alleen de looptijd van de folder — niet de producten
-en prijzen erin.
+GitHub en de pakketregisters door. `www.ah.nl` en `api.ah.nl` geven 403 op
+CONNECT, en dat geldt niet alleen voor de folder-sites (folderz.nl,
+foldersnl.com, folderweek.nl, supermarktaanbiedingen.com, dealhunter4u.nl) —
+ook grote nieuwssites (NOS, AD, RTL Nieuws, Trouw, Parool), pepper.com, en
+zelfs AH's eigen subdomeinen (`static.ah.nl`, `images.ah.nl`) zijn geblokkeerd.
+Dit is dus een breed "deny by default"-beleid, geen los mankement aan een paar
+sites. `WebFetch` kan daardoor sowieso geen paginainhoud ophalen.
 
-Zolang dat zo blijft, publiceert de routine bewust een korte, eerlijke pagina
-die zegt dat er geen aanbiedingen te bevestigen waren, met een link naar
-`ah.nl/bonus`. Het overzicht wordt pas echt bruikbaar als het netwerkbeleid van
-de omgeving `www.ah.nl` toelaat (en bij voorkeur ook één folder-site als
-achtervang). Zie de documentatie over netwerkbeleid voor omgevingen:
+`WebSearch` gaat via een ander kanaal en werkt wel. Een paar brede
+zoekopdrachten leveren echter bijna niets op — winst zit in veel specifieke,
+per-categorie en merk-specifieke zoekopdrachten (zie de routine-prompt), omdat
+titels en snippets van deal-sites soms wél een prijs of kortingstype noemen,
+ook al is de pagina zelf niet te openen. Zo kwam de tweede testrun met die
+aanpak op meer bevestigde deals dan de eerste (2). Het praktische plafond ligt
+zo rond de 4-6 bevestigde deals per week — een volledige folder van 8-12 items
+doorzoeken kan niet zonder paginatoegang.
+
+De routine controleert bij elke gevonden deal ook de genoemde geldigheidsdatum
+in de snippet, en slaat aanbiedingen over die buiten de huidige bonusweek
+vallen. Heeft een deal wel een bevestigd product, kortingstype en actuele
+geldigheid maar geen vindbare prijs, dan komt hij er toch in met "prijs niet
+teruggevonden" in plaats van een gegokt bedrag.
+
+Het overzicht wordt pas echt volledig als het netwerkbeleid van de omgeving
+`www.ah.nl` toelaat (en bij voorkeur ook één folder-site of pepper.com als
+achtervang) — dat stelt de gebruiker zelf in bij de omgevingsinstellingen op
+claude.ai/code, niet iets dat vanuit een sessie te wijzigen is. Zie de
+documentatie over netwerkbeleid voor omgevingen:
 https://code.claude.com/docs/en/claude-code-on-the-web
