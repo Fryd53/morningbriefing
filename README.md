@@ -42,10 +42,10 @@ opzoeken en opmaken ongeveer vier minuten kost — de notificatie komt dan rond
 
 | Routine | Cron (UTC) | Maanden | Lokaal |
 |---|---|---|---|
-| `trig_01Suh6DcBCSW6btd8yMFCVKK` — zomertijd | `55 5 * 4-10 *` | apr t/m okt | 7:55 CEST |
-| `trig_01WnaE7SuNRv31DVeRVbNmu8` — wintertijd | `55 6 * 11,12,1,2,3 *` | nov t/m mrt | 7:55 CET |
+| `trig_01H6u2gpykGMbT6eX6SNrWwS` — zomertijd | `55 5 * 4-10 *` | apr t/m okt | 7:55 CEST |
+| `trig_01Bm4Ybzt7PiEy9wtTKH3iHd` — wintertijd | `55 6 * 11,12,1,2,3 *` | nov t/m mrt | 7:55 CET |
 
-Beide sturen een push-notificatie.
+Beide sturen een push-notificatie én een e-mail.
 
 **Let op:** de omschakeling valt op de laatste zondag van maart en oktober, maar
 cron kan alleen op hele maanden schakelen. In de laatste dagen van maart komt de
@@ -63,19 +63,27 @@ sectie ontbreekt er nog in.
 voorganger van deze briefing: drie categorieën, geen weer, publiceerde naar een
 vaste pagina. Die staat uitgezet — niet verwijderd, dus weer aan te zetten.
 
-## Push-notificatie
+## Bezorging
 
-De melding loopt langs twee wegen, en beide zijn ingeschakeld:
+De briefing gaat langs drie wegen de deur uit:
 
-1. **De routine zelf** — `notifications: {push: true}` op de trigger. Die stuurt
-   server-side een melding als een run klaar is.
-2. **De sessie zelf** — de laatste stap van de prompt roept de tool
-   `PushNotification` aan met het weer en de belangrijkste kop.
+1. **E-mail** — `notifications: {email: true}` op de trigger. De sessie sluit haar
+   antwoord af met de volledige briefing in platte tekst, zodat de inhoud in de
+   samenvatting terechtkomt en niet alleen achter een link zit.
+2. **Push** — `notifications: {push: true}` op de trigger, server-side.
+3. **De sessie zelf** — de laatste stap van de prompt roept `PushNotification` aan.
 
-Weg 2 stond eerst als "stuur een push-notificatie" in de prompt, wat een sessie
+Weg 3 stond eerst als "stuur een push-notificatie" in de prompt, wat een sessie
 ook als beschrijvende zin kan lezen in plaats van als tool-aanroep. Nu staat de
-toolnaam er letterlijk, met de opdracht om het te melden als de tool ontbreekt.
+toolnaam er letterlijk.
 
-Push naar de telefoon vereist dat de Claude-app is geïnstalleerd, meldingen
-aanstaan en Remote Control verbonden is. Zonder die drie komt de briefing wel op
-de artifact-pagina, maar niet op het toestel.
+E-mail is toegevoegd omdat push in de praktijk niets afleverde. Een testmelding
+rechtstreeks vanuit een interactieve sessie kwam evenmin aan, terwijl de aanvraag
+wel werd geaccepteerd (`Mobile push requested`). Het probleem zit dus niet in deze
+routine maar in de aflevering naar het toestel: de Claude-app moet geïnstalleerd
+zijn en ingelogd op hetzelfde account, meldingen moeten aanstaan, en Remote
+Control moet verbonden zijn. Dat is niet vanuit een sessie te repareren.
+
+Het notificatiekanaal is alleen bij het aanmaken van een trigger in te stellen —
+`update_trigger` accepteert het niet. Daarom zijn de routines opnieuw aangemaakt
+en hebben ze nieuwe id's.
