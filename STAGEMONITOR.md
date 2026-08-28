@@ -23,9 +23,20 @@ als referentie voor de opmaak.
 
 ## Zoekprofiel
 
-- Meewerkstage op WO-niveau, start januari of februari 2027, ook "startdatum in overleg".
+Bewust breed: liever te weinig filteren dan te veel. De weging gebeurt op de
+pagina zelf, waar elke vacature een label kern, sterk of aanpalend krijgt, in
+plaats van in de zoekopdracht.
+
+- Bij voorkeur een meewerkstage op WO-niveau, maar meeloop-, afstudeer- en
+  onderzoeksstages worden meegenomen en als zodanig gelabeld.
+- Start januari of februari 2027, inclusief "startdatum in overleg", doorlopende
+  werving en instroommomenten er vlak omheen (december 2026, maart 2027).
+- Geen eisen aan uren, standplaats of duur. Heel Nederland, plus Brussel voor de
+  EU-posten.
 - Financieel-economisch, met de sterkste voorkeur voor overheidsfinanciën,
-  begroting, macro-economie en publieke economie.
+  begroting, macro-economie en publieke economie. Aanpalend werk — fiscaal
+  beleid, mededingings- en reguleringseconomie, arbeidsmarkteconomie,
+  risicomanagement — telt mee als aanpalende treffer.
 - Vier categorieën, in volgorde van belang: ministeries (vooral Financiën) →
   planbureaus en toezichthouders (DNB, CPB, AFM, ACM, CBS) → economische bureaus
   van banken → adviesbureaus.
