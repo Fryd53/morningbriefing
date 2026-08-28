@@ -23,16 +23,21 @@ als referentie voor de opmaak.
 
 ## Zoekprofiel
 
-Bewust breed: liever te weinig filteren dan te veel. De weging gebeurt op de
-pagina zelf, waar elke vacature een label kern, sterk of aanpalend krijgt, in
-plaats van in de zoekopdracht.
+Breed op inhoud, strak op geografie. De inhoudelijke weging gebeurt op de pagina
+zelf, waar elke vacature een label kern, sterk of aanpalend krijgt, in plaats van
+in de zoekopdracht. De geografische afbakening is wél een filter, en een harde.
 
+- **Geografie, harde afbakening:** alleen Nederland, en daarbinnen alleen de
+  Randstad — Den Haag, Amsterdam, Rotterdam, Utrecht en de plaatsen daartussen.
+  Standplaatsen daarbuiten vallen af, en het buitenland ook: geen Brussel, geen
+  PV EU, geen internationale instellingen. Bij een organisatie met meerdere
+  vestigingen telt alleen de Randstad-standplaats, en die wordt er expliciet bij
+  genoteerd — het CBS bijvoorbeeld voor Den Haag, niet voor Heerlen.
 - Bij voorkeur een meewerkstage op WO-niveau, maar meeloop-, afstudeer- en
   onderzoeksstages worden meegenomen en als zodanig gelabeld.
 - Start januari of februari 2027, inclusief "startdatum in overleg", doorlopende
   werving en instroommomenten er vlak omheen (december 2026, maart 2027).
-- Geen eisen aan uren, standplaats of duur. Heel Nederland, plus Brussel voor de
-  EU-posten.
+- Geen eisen aan uren of duur.
 - Financieel-economisch, met de sterkste voorkeur voor overheidsfinanciën,
   begroting, macro-economie en publieke economie. Aanpalend werk — fiscaal
   beleid, mededingings- en reguleringseconomie, arbeidsmarkteconomie,
