@@ -78,17 +78,43 @@ overgang naar wintertijd. Anders dan bij de ochtendbriefing is dat hier geen
 reden voor twee Routines: 09:37 in plaats van 10:37 maakt voor dit overzicht
 niets uit.
 
-## Beperking van de omgeving
+## Verificatie: wat wel en niet vaststaat
 
-De egress-proxy van deze sessies blokkeert directe toegang tot de vacaturesites
-zelf — werkenvoornederland.nl, werkenbijdnb.nl, cpb.nl en de recruitmentportalen
-gaven allemaal `EGRESS_BLOCKED`. `WebSearch` werkt wel, want die loopt via de
-Anthropic-API en niet langs de proxy.
+De egress-proxy van deze omgeving weigert de vacaturesites met een **403
+policy denial** — getest op werkenvoornederland.nl, banken.nl en
+consultancy.nl, en zichtbaar in `recentRelayFailures` van de proxystatus.
+`WebSearch` werkt wel, want die loopt via de Anthropic-API en niet langs de
+proxy.
 
-Gevolg: de inhoud van een vacature (taken, vergoeding, duur, eisen) komt uit de
-vacaturetekst zoals de zoekmachine die teruggeeft en is betrouwbaar, maar of een
-vacature vandaag nog open staat is niet één voor één te controleren. De prompt
-draagt de sessie daarom op dat expliciet te vermelden in plaats van het te
-verdoezelen. Het vacaturenummer is de beste indicatie: bij het Rijk verwijst het
-jaartal in de code naar het jaar van plaatsing, dus `FIN-2026-…` is vers en
-`FIN-2023-…` is een terugkerende of gearchiveerde plaatsing.
+Wat dat oplevert, per vacature nagezocht:
+
+| | |
+|---|---|
+| **Wel vast te stellen** | dat de vacaturepagina bestaat, plus de inhoud: organisatie, standplaats, uren, taken, vergoeding, duur, eisen |
+| **Niet vast te stellen** | of de vacature vandaag open staat, en wat de sluitingsdatum is |
+
+Die twee velden komen niet mee in de zoekresultaten. De monitor gebruikt
+daarom statuslabels die het *bewijs* beschrijven in plaats van de status:
+
+- `Code 2026 · status onbekend` — het jaartal uit het vacaturenummer. Bij het
+  Rijk is dat het jaar van plaatsing, dus `FIN-2026-…` is vers en
+  `FIN-2023-…` is terugkerend of gearchiveerd.
+- `Doorlopend werven` — alleen waar de organisatie dat zelf zo formuleert
+  (DNB, CPB, AFM, ACM, CBS). Een uitspraak over wervingsbeleid, niet over een
+  openstaande vacature.
+- `Gesloten volgens de bron` — alleen waar een bron dat letterlijk zegt.
+- `Niets gevonden` — waar geen stage is aangetroffen. Dat is een bevinding en
+  hoort in het overzicht.
+
+De prompt van de Routine begint elke run met één WebFetch-test op
+werkenvoornederland.nl. Slaagt die, dan is het netwerkbeleid verruimd en
+schakelt de monitor over op echte statuslabels met sluitingsdatum, en meldt de
+banner dat de status die editie wél live is gecontroleerd. Faalt hij, dan
+blijven de bewijslabels staan.
+
+**De blokkade is op te heffen.** Ze komt van het netwerkbeleid van de
+omgeving, niet van de vacaturesites. Wordt dat beleid verruimd zodat deze
+domeinen bereikbaar zijn, dan kan elke editie de status en de sluitingsdatum
+per vacature ophalen. Zie
+<https://code.claude.com/docs/en/claude-code-on-the-web> voor hoe
+omgevingen en hun netwerkbeleid worden ingesteld.
