@@ -1,0 +1,78 @@
+# Stagemonitor Q1 2027
+
+Overzicht van meewerkstages met een financieel-economische kern en een startdatum
+in januari of februari 2027. Wordt elke drie dagen ververst en komt als
+push-notificatie binnen met een link naar de pagina.
+
+De monitor is **één vaste pagina die wordt bijgewerkt**, geen nieuwe pagina per
+editie — anders dan de ochtendbriefing, die elke dag een verse pagina met datum
+in de titel oplevert. Reden: bij een zoektocht die maanden loopt wil je één
+bookmark die altijd actueel is, plus een blok "Nieuw sinds vorige editie" om te
+zien wat er sinds de vorige scan is veranderd.
+
+| | |
+|---|---|
+| Artifact | https://claude.ai/code/artifact/1f4ffc63-521b-43f5-be23-c7ada99700a2 |
+| Routine | `trig_01Tg5kLWCUnkmeLoyxFgpsvM` |
+| Cron (UTC) | `37 8 */3 * *` |
+| Lokaal | 10:37 CEST · 09:37 CET |
+| Bezorging | push, server-side én een expliciete `PushNotification` aan het eind van de prompt |
+
+`stagemonitor-editie-1.html` is de bron van editie 1 (28 augustus 2026), bewaard
+als referentie voor de opmaak.
+
+## Zoekprofiel
+
+- Meewerkstage op WO-niveau, start januari of februari 2027, ook "startdatum in overleg".
+- Financieel-economisch, met de sterkste voorkeur voor overheidsfinanciën,
+  begroting, macro-economie en publieke economie.
+- Vier categorieën, in volgorde van belang: ministeries (vooral Financiën) →
+  planbureaus en toezichthouders (DNB, CPB, AFM, ACM, CBS) → economische bureaus
+  van banken → adviesbureaus.
+
+Het volledige profiel staat in de prompt van de Routine; die is de bron van
+waarheid. Aanpassen kan met `update_trigger` zonder de Routine opnieuw aan te
+maken — anders dan het notificatiekanaal, dat alleen bij het aanmaken in te
+stellen is.
+
+## Waarom elke drie dagen, en waarom nu
+
+Twee ankers uit de stageregeling van het Rijk bepalen de kalender:
+
+1. Mei en september zijn de maanden met de meeste stageplaatsingen.
+2. Een stagiair wordt uiterlijk **acht weken voor de startdatum** geselecteerd.
+
+Voor een start op 1 februari 2027 betekent dat: keuze rond begin december,
+solliciteren in oktober en november, plaatsingen verschijnen vanaf september.
+De monitor start dus precies aan het begin van het venster waarin het gebeurt.
+
+DNB en het CPB vallen buiten die cyclus — die werven doorlopend, met bij DNB een
+vaste instroom per 1 februari en 1 september.
+
+## Cron: `*/3` op de dag van de maand
+
+`*/3` in het dagveld vuurt op dag 1, 4, 7 … 28, 31 en springt dan terug naar 1.
+Aan het eind van de maand valt daardoor een kortere of langere tussenpoos: na
+dag 31 volgt dag 1 (één dag later), na dag 28 in februari ook. Een echte
+"elke 72 uur"-cadans kent cron niet. Voor een monitor die op weken vooruitkijkt
+is die afwijking niet de moeite van het rechtzetten waard.
+
+De tijd staat vast in UTC, dus de lokale bezorging schuift een uur op bij de
+overgang naar wintertijd. Anders dan bij de ochtendbriefing is dat hier geen
+reden voor twee Routines: 09:37 in plaats van 10:37 maakt voor dit overzicht
+niets uit.
+
+## Beperking van de omgeving
+
+De egress-proxy van deze sessies blokkeert directe toegang tot de vacaturesites
+zelf — werkenvoornederland.nl, werkenbijdnb.nl, cpb.nl en de recruitmentportalen
+gaven allemaal `EGRESS_BLOCKED`. `WebSearch` werkt wel, want die loopt via de
+Anthropic-API en niet langs de proxy.
+
+Gevolg: de inhoud van een vacature (taken, vergoeding, duur, eisen) komt uit de
+vacaturetekst zoals de zoekmachine die teruggeeft en is betrouwbaar, maar of een
+vacature vandaag nog open staat is niet één voor één te controleren. De prompt
+draagt de sessie daarom op dat expliciet te vermelden in plaats van het te
+verdoezelen. Het vacaturenummer is de beste indicatie: bij het Rijk verwijst het
+jaartal in de code naar het jaar van plaatsing, dus `FIN-2026-…` is vers en
+`FIN-2023-…` is een terugkerende of gearchiveerde plaatsing.

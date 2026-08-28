@@ -1,0 +1,775 @@
+<title>Stagemonitor Q1 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+:root{
+  --paper:#F1F3F6;
+  --surface:#FFFFFF;
+  --surface-2:#E7EAF0;
+  --ink:#151A22;
+  --ink-2:#495260;
+  --ink-3:#79828F;
+  --rule:#D2D7DF;
+  --rule-soft:#E3E7ED;
+  --accent:#1F4A6B;
+  --accent-soft:#E1EAF1;
+  --brass:#8F5B15;
+  --brass-soft:#F2E7D4;
+  --open:#2A6046;
+  --open-soft:#DAE9E1;
+  --past:#7A3F3A;
+  --past-soft:#EEDEDC;
+  --shadow:0 1px 2px rgba(21,26,34,.05), 0 8px 24px -16px rgba(21,26,34,.28);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141A;
+    --surface:#171C24;
+    --surface-2:#1F252E;
+    --ink:#E6E9EE;
+    --ink-2:#A7B0BC;
+    --ink-3:#7B8492;
+    --rule:#2B323C;
+    --rule-soft:#232A33;
+    --accent:#82B6D9;
+    --accent-soft:#1A2B39;
+    --brass:#D7A660;
+    --brass-soft:#2C2314;
+    --open:#7FC29F;
+    --open-soft:#16271E;
+    --past:#D89A93;
+    --past-soft:#2A1A18;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141A;
+  --surface:#171C24;
+  --surface-2:#1F252E;
+  --ink:#E6E9EE;
+  --ink-2:#A7B0BC;
+  --ink-3:#7B8492;
+  --rule:#2B323C;
+  --rule-soft:#232A33;
+  --accent:#82B6D9;
+  --accent-soft:#1A2B39;
+  --brass:#D7A660;
+  --brass-soft:#2C2314;
+  --open:#7FC29F;
+  --open-soft:#16271E;
+  --past:#D89A93;
+  --past-soft:#2A1A18;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding:0 20px 96px;
+}
+.wrap{max-width:940px;margin:0 auto}
+.prose{max-width:66ch}
+
+h1,h2,h3,h4{font-family:Spectral, Georgia, "Times New Roman", serif;text-wrap:balance;line-height:1.2;margin:0}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ---------- masthead ---------- */
+.masthead{
+  display:flex;flex-direction:column;gap:14px;
+  padding:56px 0 26px;
+  border-bottom:2px solid var(--ink);
+}
+.eyebrow{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brass);
+  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;
+}
+.eyebrow .sep{color:var(--ink-3)}
+h1{font-size:clamp(34px,6vw,54px);font-weight:700;letter-spacing:-.015em}
+.standfirst{font-size:18.5px;color:var(--ink-2);max-width:60ch;margin:0}
+
+/* ---------- verdict ---------- */
+.verdict{
+  margin-top:30px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--brass);
+  border-radius:3px;
+  padding:20px 24px;
+  box-shadow:var(--shadow);
+}
+.verdict h2{font-size:19px;font-weight:600;margin-bottom:8px}
+.verdict p{margin:0 0 10px;color:var(--ink-2);max-width:66ch}
+.verdict p:last-child{margin-bottom:0}
+.verdict strong{color:var(--ink);font-weight:600}
+
+/* ---------- stat band ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));
+  gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-radius:3px;
+  margin-top:22px;overflow:hidden;
+}
+.stat{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:3px}
+.stat dt{
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);
+}
+.stat dd{
+  margin:0;font-family:Spectral,Georgia,serif;font-size:23px;font-weight:600;
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+}
+.stat .sub{font-size:12.5px;color:var(--ink-3);font-family:"IBM Plex Sans",sans-serif;font-weight:400}
+
+/* ---------- timeline ---------- */
+.tl-wrap{margin-top:44px;overflow-x:auto;padding-bottom:6px}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(158px,1fr));gap:0;min-width:790px}
+.tl-step{padding:0 16px 0 0;position:relative}
+.tl-bar{height:6px;border-radius:1px;background:var(--surface-2);margin-bottom:12px;position:relative}
+.tl-step:nth-child(1) .tl-bar{background:var(--brass)}
+.tl-step:nth-child(2) .tl-bar{background:var(--accent)}
+.tl-step:nth-child(3) .tl-bar{background:var(--accent);opacity:.6}
+.tl-step:nth-child(4) .tl-bar{background:var(--accent);opacity:.35}
+.tl-step:nth-child(5) .tl-bar{background:var(--open)}
+.tl-when{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:2px;
+}
+.tl-what{font-family:Spectral,Georgia,serif;font-size:17px;font-weight:600;display:block;margin-bottom:4px}
+.tl-note{font-size:13px;color:var(--ink-2);line-height:1.45;margin:0}
+.tl-step.now .tl-when{color:var(--brass)}
+
+/* ---------- sections ---------- */
+section{margin-top:56px}
+.sec-head{border-top:1px solid var(--ink);padding-top:14px;margin-bottom:6px}
+.sec-num{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.sec-head h2{font-size:clamp(24px,3.4vw,31px);font-weight:600;letter-spacing:-.01em;margin-top:4px}
+.sec-intro{color:var(--ink-2);max-width:64ch;margin:10px 0 26px;font-size:15.5px}
+
+/* ---------- listings ---------- */
+.listings{display:flex;flex-direction:column;gap:12px}
+.lst{
+  background:var(--surface);
+  border:1px solid var(--rule-soft);
+  border-left:3px solid var(--rule);
+  border-radius:3px;
+  padding:16px 20px;
+}
+.lst.kern{border-left-color:var(--brass)}
+.lst.sterk{border-left-color:var(--accent)}
+.lst-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
+.lst h4{font-size:18px;font-weight:600;letter-spacing:-.005em;flex:1 1 320px}
+.lst-org{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.05em;
+  color:var(--accent);margin:5px 0 0;text-transform:uppercase;
+}
+.lst-body{margin:9px 0 0;color:var(--ink-2);font-size:15px;max-width:70ch}
+.meta{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:var(--ink-3);
+  margin:11px 0 0;font-variant-numeric:tabular-nums;line-height:1.7;
+}
+.meta b{color:var(--ink-2);font-weight:500}
+.lst a.src{
+  display:inline-block;margin-top:9px;font-size:13px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;text-decoration-thickness:1px;text-underline-offset:3px;
+}
+
+/* chips */
+.chip{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.09em;
+  text-transform:uppercase;padding:3px 9px;border-radius:2px;white-space:nowrap;
+  border:1px solid transparent;font-weight:500;
+}
+.chip.open{background:var(--open-soft);color:var(--open);border-color:var(--open)}
+.chip.doorlopend{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.chip.verwacht{background:var(--brass-soft);color:var(--brass);border-color:var(--brass)}
+.chip.cyclus{background:var(--past-soft);color:var(--past);border-color:var(--past)}
+
+/* ---------- actie ---------- */
+.actie{
+  margin-top:56px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:3px;padding:26px 28px;box-shadow:var(--shadow);
+}
+.actie h2{font-size:25px;font-weight:600;margin-bottom:4px}
+.actie > p{color:var(--ink-2);margin:8px 0 20px;max-width:62ch}
+ol.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:30px 1fr;gap:14px;counter-increment:s}
+ol.steps li::before{
+  content:counter(s);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;
+  color:var(--brass);border:1px solid var(--brass);border-radius:2px;
+  width:26px;height:26px;display:grid;place-items:center;margin-top:2px;
+}
+ol.steps h4{font-size:16.5px;font-weight:600;margin-bottom:2px}
+ol.steps p{margin:0;color:var(--ink-2);font-size:15px;max-width:62ch}
+
+/* ---------- caveat / colofon ---------- */
+.note{
+  margin-top:44px;border:1px dashed var(--rule);border-radius:3px;
+  padding:18px 22px;background:transparent;
+}
+.note h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.note p{margin:0 0 9px;color:var(--ink-2);font-size:14.5px;max-width:68ch}
+.note p:last-child{margin-bottom:0}
+
+footer{margin-top:52px;border-top:1px solid var(--rule);padding-top:20px}
+footer h3{font-size:13px;font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:400;margin-bottom:12px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;list-style:none;padding:0;margin:0}
+.srcs li{color:var(--ink-3)}
+.sig{margin-top:22px;font-size:13px;color:var(--ink-3);font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+@media (max-width:640px){
+  body{padding:0 16px 72px}
+  .masthead{padding-top:40px}
+  .lst{padding:14px 16px}
+  .actie{padding:20px 18px}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>Editie 1</span><span class="sep">·</span>
+      <span>28 augustus 2026</span><span class="sep">·</span>
+      <span>volgende scan 31 augustus</span>
+    </div>
+    <h1>Stagemonitor Q1 2027</h1>
+    <p class="standfirst">Meewerkstages met een financieel-economische kern, start januari of februari 2027 — bij ministeries, planbureaus en toezichthouders, banken en adviesbureaus.</p>
+  </header>
+
+  <div class="verdict">
+    <h2>De stand van zaken</h2>
+    <p>Je zit <strong>vroeg, maar niet te vroeg</strong>. Wat op dit moment online staat is grotendeels de <em>septemberlichting</em>: stages die net begonnen zijn of lopen tot ongeveer februari 2027. De lichting waar jij op mikt — instromen in januari of februari — wordt de komende tien weken geplaatst.</p>
+    <p>Twee harde ankers uit de Rijksoverheid-stageregeling bepalen je kalender: <strong>mei en september zijn de maanden met de meeste stageplaatsingen</strong>, en een stagiair wordt <strong>uiterlijk acht weken voor de startdatum geselecteerd</strong>. Voor een start op 1 februari betekent dat: rond begin december moet de keuze gemaakt zijn, dus solliciteren in oktober en november.</p>
+    <p>Uitzondering op die kalender zijn <strong>DNB en het CPB</strong>. Die werven doorlopend met vaste instroommomenten (bij DNB expliciet 1 februari en 1 september), en daar kun je nu al aankloppen.</p>
+  </div>
+
+  <dl class="stats">
+    <div class="stat">
+      <dt>Startdoel</dt>
+      <dd>jan–feb 2027</dd>
+      <span class="sub">nog 18 weken tot 1 januari</span>
+    </div>
+    <div class="stat">
+      <dt>Piek plaatsingen</dt>
+      <dd>sep–nov</dd>
+      <span class="sub">Rijk plaatst het gros in september</span>
+    </div>
+    <div class="stat">
+      <dt>Selectie uiterlijk</dt>
+      <dd>8 weken</dd>
+      <span class="sub">voor startdatum — dus ± 1 december</span>
+    </div>
+    <div class="stat">
+      <dt>Nu al benaderbaar</dt>
+      <dd>4</dd>
+      <span class="sub">DNB · CPB · AFM · CBS</span>
+    </div>
+  </dl>
+
+  <div class="tl-wrap">
+    <div class="tl">
+      <div class="tl-step now">
+        <div class="tl-bar"></div>
+        <span class="tl-when">nu — aug 2026</span>
+        <span class="tl-what">Voorwerk</span>
+        <p class="tl-note">CV en motivatiebrief klaar. Open sollicitaties bij DNB, CPB, AFM en CBS de deur uit — die lopen buiten de vacaturecyclus om.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-bar"></div>
+        <span class="tl-when">sep 2026</span>
+        <span class="tl-what">Plaatsingspiek</span>
+        <p class="tl-note">Rijksbrede stagegolf. Rond Prinsjesdag draait de begrotingscyclus op volle toeren; de IRF en de Generale Thesaurie zoeken dan handen.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-bar"></div>
+        <span class="tl-when">okt–nov 2026</span>
+        <span class="tl-what">Solliciteren</span>
+        <p class="tl-note">Het venster waarin de januari- en februaristages daadwerkelijk worden vervuld. Hier ligt het zwaartepunt van deze monitor.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-bar"></div>
+        <span class="tl-when">dec 2026</span>
+        <span class="tl-what">Vastleggen</span>
+        <p class="tl-note">Stageovereenkomst met je opleiding, VOG-aanvraag bij het Rijk. Reken op enkele weken doorlooptijd voor de screening.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-bar"></div>
+        <span class="tl-when">jan–feb 2027</span>
+        <span class="tl-what">Start</span>
+        <p class="tl-note">DNB start zijn stagelichting op 1 februari; PwC draait februari en september. De meeste ministeries zijn flexibeler in de startdatum.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MINISTERIES ============ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">Kernvraag — meewerkstage bij een ministerie</span>
+      <h2>Ministeries</h2>
+    </div>
+    <p class="sec-intro">Het ministerie van Financiën is verreweg de rijkste bron voor wat jij zoekt: het heeft een eigen stageportfolio met financieel-economische inhoud. Standaardvoorwaarden bij het Rijk: stagevergoeding €775–€800 per maand bij 40 uur, 160 verlofuren, duur zes weken tot zes maanden (tien maanden bij een verplichte stage).</p>
+
+    <div class="listings">
+
+      <article class="lst kern">
+        <div class="lst-top">
+          <h4>WO-meewerkstage Beleids- en begrotingsonderzoek</h4>
+          <span class="chip verwacht">Cyclus loopt door</span>
+        </div>
+        <p class="lst-org">Ministerie van Financiën · Inspectie der Rijksfinanciën, sectie BBO</p>
+        <p class="lst-body">De scherpste match in dit hele overzicht. Je doet kortcyclisch onderzoek naar actuele vraagstukken, presenteert je bevindingen en levert daarmee een directe bijdrage aan de besluitvorming over de rijksbegroting.</p>
+        <p class="meta"><b>FIN-2025-0128</b> · Den Haag · €775 p/m · 3–6 mnd · min. 24 u/wk</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/wo-meewerkstage-beleids-en-begrotingsonderzoek-FIN-2025-0128">vacaturepagina →</a>
+      </article>
+
+      <article class="lst kern">
+        <div class="lst-top">
+          <h4>Meewerkstage bij het Agentschap</h4>
+          <span class="chip verwacht">Cyclus loopt door</span>
+        </div>
+        <p class="lst-org">Ministerie van Financiën · Agentschap van de Generale Thesaurie (DSTA)</p>
+        <p class="lst-body">Werken aan de financiering van de Nederlandse staatsschuld van circa 400 miljard euro, bij de afdeling Strategie, Risk en Control. Je draait een periode mee in de dealingroom waar de veilingen van staatsobligaties plaatsvinden, en krijgt een Bloomberg-terminal tot je beschikking. Excel-ervaring is een harde eis.</p>
+        <p class="meta"><b>FIN-2025-3255</b> · Den Haag · €775 p/m · financiële markten &amp; data</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/meewerkstage-bij-het-agentschap-FIN-2025-3255">vacaturepagina →</a>
+      </article>
+
+      <article class="lst kern">
+        <div class="lst-top">
+          <h4>WO-meewerkstage bij de Inspectie der Rijksfinanciën</h4>
+          <span class="chip verwacht">Cyclus loopt door</span>
+        </div>
+        <p class="lst-org">Ministerie van Financiën · IRF</p>
+        <p class="lst-body">Je maakt analyses op beleidsterreinen en onderzoekt hoe goed beleidsvoorstellen onderbouwd zijn en wat ze kosten. De IRF brengt alle beleidsthema's van het Rijk samen en zit dicht op de besluitvorming in de ministerraad — een netwerkpositie die je verderop in je loopbaan blijft helpen.</p>
+        <p class="meta"><b>FIN-2023-0370</b> · Den Haag · ouder vacaturenummer, vermoedelijk terugkerend</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/wo-meewerkstage-bij-de-inspectie-der-rijksfinancien-FIN-2023-0370">vacaturepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>WO-meewerkstage Fiscaal Beleid voor Ondernemingen</h4>
+          <span class="chip verwacht">Cyclus loopt door</span>
+        </div>
+        <p class="lst-org">Ministerie van Financiën · Directie Directe Belastingen</p>
+        <p class="lst-body">Fiscaal-economisch beleid rond het bedrijfsleven. Standplaats Korte Voorhout 7, deels thuiswerken mogelijk. Financieel, maar met een fiscaal-juridische inslag — kijk of dat aansluit bij waar jij heen wilt.</p>
+        <p class="meta"><b>FIN-2025-0162</b> · Den Haag</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/wo-meewerkstage-fiscaal-beleid-voor-ondernemingen-FIN-2025-0162">vacaturepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>WO-meewerkstage Belastingwetgeving en -beleid voor Ondernemingen</h4>
+          <span class="chip verwacht">Cyclus loopt door</span>
+        </div>
+        <p class="lst-org">Ministerie van Financiën</p>
+        <p class="lst-body">De wetgevingskant van hetzelfde dossier. Zwaarder fiscaal-juridisch dan economisch.</p>
+        <p class="meta"><b>FIN-2025-0226</b> · Den Haag</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/wo-meewerkstage-belastingwetgeving-en-beleid-voor-ondernemingen-FIN-2025-0226">vacaturepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>WO-meewerkstage strategisch beleid</h4>
+          <span class="chip verwacht">Cyclus loopt door</span>
+        </div>
+        <p class="lst-org">Ministerie van Financiën · Directie Strategie</p>
+        <p class="lst-body">Breder en beschouwender dan de begrotingsstages: strategische vraagstukken over de rol van het ministerie op langere termijn.</p>
+        <p class="meta"><b>FIN-2024-0170</b> · Den Haag</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/wo-meewerkstage-strategisch-beleid-FIN-2024-0170">vacaturepagina →</a>
+      </article>
+
+      <article class="lst">
+        <div class="lst-top">
+          <h4>Meewerkstage Financiële Administratie</h4>
+          <span class="chip open">Recent geplaatst</span>
+        </div>
+        <p class="lst-org">Ministerie van Infrastructuur en Waterstaat</p>
+        <p class="lst-body">Financieel, maar operationeel-administratief in plaats van beleidsmatig. Vacaturenummer uit 2026, dus dit is een actuele plaatsing. Als aanvulling de moeite waard; als eerste keus zou ik hem laten liggen.</p>
+        <p class="meta"><b>IM-2026-4751</b></p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/meewerkstage-financiele-administratie-IM-2026-4751">vacaturepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>Stagiair Kennis en Strategie</h4>
+          <span class="chip cyclus">Ronde tot feb 2027 bezet</span>
+        </div>
+        <p class="lst-org">Ministerie van Binnenlandse Zaken en Koninkrijksrelaties</p>
+        <p class="lst-body">Macro-economie en strategische advisering. De huidige ronde loopt van 1 september 2026 tot 1 februari 2027 — precies de plek die vrijkomt op het moment dat jij wilt instappen. Dit is de vacature om in november opnieuw te checken.</p>
+        <p class="meta"><b>BZK-2026-1582</b> · Den Haag · huidige ronde 1 sep 2026 – 1 feb 2027</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/stagiair-kennis-en-strategie-BZK-2026-1582">vacaturepagina →</a>
+      </article>
+
+      <article class="lst">
+        <div class="lst-top">
+          <h4>Stagiair Menselijk Kapitaal</h4>
+          <span class="chip open">Recent geplaatst</span>
+        </div>
+        <p class="lst-org">Ministerie van Economische Zaken</p>
+        <p class="lst-body">Beleid rond Leven Lang Ontwikkelen, talentstrategie en kennismigranten. Je helpt mee aan Kamerbrieven, beleidsnota's en debatvoorbereiding, en analyseert marktontwikkelingen. Arbeidsmarkteconomie eerder dan financiële economie, maar het is echt beleidswerk.</p>
+        <p class="meta"><b>EZK-2026-6286</b> · Den Haag</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/stagiair-menselijk-kapitaal-EZK-2026-6286">vacaturepagina →</a>
+      </article>
+
+      <article class="lst">
+        <div class="lst-top">
+          <h4>Stage bij de Permanente Vertegenwoordiging te Brussel</h4>
+          <span class="chip cyclus">Ronde tot feb 2027 bezet</span>
+        </div>
+        <p class="lst-org">Ministerie van Buitenlandse Zaken · PV EU</p>
+        <p class="lst-body">De huidige ronde loopt 1 september 2026 – 28 februari 2027. De PV zoekt expliciet ook economen. De financieel-economische afdeling (Ecofin-dossiers) plaatst niet elke ronde een stagiair, dus dit vraagt om herhaald kijken — of om een gerichte mail.</p>
+        <p class="meta"><b>BZ-2026-1097</b> · Brussel · huidige ronde 1 sep 2026 – 28 feb 2027</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/stage-bij-de-nederlandse-permanente-vertegenwoordiging-te-brussel-BZ-2026-1097">vacaturepagina →</a>
+      </article>
+
+      <article class="lst">
+        <div class="lst-top">
+          <h4>Stagedag bij het ministerie van Financiën</h4>
+          <span class="chip open">Recent geplaatst</span>
+        </div>
+        <p class="lst-org">Ministerie van Financiën</p>
+        <p class="lst-body">Geen stage maar een kennismakingsdag. Voor jou vooral interessant als deur: één dag binnen, gezichten leren kennen, en daarna gericht mailen naar de directie waar je wilt zitten. Dat werkt bij het Rijk beter dan een koude sollicitatie.</p>
+        <p class="meta"><b>FIN-2026-7914</b> · Den Haag · €800 p/m (bij een stage) · 24–40 u</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/stagedag-bij-het-ministerie-van-financien-FIN-2026-7914">vacaturepagina →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ PLANBUREAUS & TOEZICHTHOUDERS ============ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">Publieke instellingen — DNB, CPB, AFM en verwant</span>
+      <h2>Planbureaus en toezichthouders</h2>
+    </div>
+    <p class="sec-intro">Hier zit het inhoudelijk zwaarste werk voor iemand met een macro- of publiek-economische interesse, en — belangrijk — hier hoef je niet op een vacaturegolf te wachten. Deze organisaties werven doorlopend en plannen rond vaste instroommomenten.</p>
+
+    <div class="listings">
+
+      <article class="lst kern">
+        <div class="lst-top">
+          <h4>Stageprogramma Economisch Beleid &amp; Onderzoek</h4>
+          <span class="chip doorlopend">Instroom 1 februari</span>
+        </div>
+        <p class="lst-org">De Nederlandsche Bank · divisie EBO, Amsterdam</p>
+        <p class="lst-body">Het vlaggenschip voor jouw profiel. De divisie telt zo'n zeventig mensen, verdeeld over zes afdelingen: Monetair Beleid, Algemeen Economisch Beleid, Onderzoek, Conjunctuur &amp; Macroanalyse, Econometrie &amp; Modellen en de Data Science Hub. Onderwerpen lopen van arbeidsmarktflexibiliteit tot klimaateffecten op de economie. Stagiairs starten als groep op dezelfde dag; het programma kent een instroom per 1 februari en per 1 september.</p>
+        <p class="meta"><b>Duur 3–6 mnd</b> · MSc economie of econometrie · ingeschreven bij een onderwijsinstelling · campusrecruiters Naomi Okoto en Robin Pape</p>
+        <a class="src" href="https://www.banken.nl/vacatures/34846/de-nederlandsche-bank/stageprogramma-economisch-beleid-onderzoek">vacaturepagina →</a>
+      </article>
+
+      <article class="lst kern">
+        <div class="lst-top">
+          <h4>Meewerkstage monetair beleid</h4>
+          <span class="chip doorlopend">Doorlopend</span>
+        </div>
+        <p class="lst-org">De Nederlandsche Bank · afdeling Monetair Beleid, ECB-kamer</p>
+        <p class="lst-body">Je volgt economische en monetaire ontwikkelingen en helpt bij de voorbereiding van de ECB-Raad van Bestuur — je schrijft dus rechtstreeks voor de president van DNB. Daarnaast projecten over de monetaire strategie van de ECB, de structuur van de EMU of kredietverlening in het eurogebied.</p>
+        <p class="meta"><b>€570 bruto p/m</b> bij 36 u · Amsterdam · volledige reiskostenvergoeding zonder OV-jaarkaart · laptop en interne cursussen</p>
+        <a class="src" href="https://www.banken.nl/stages/1699/de-nederlandsche-bank/meewerkstage-monetair-beleid">vacaturepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>Meewerkstage / afstudeerstage economisch beleid</h4>
+          <span class="chip doorlopend">Doorlopend</span>
+        </div>
+        <p class="lst-org">De Nederlandsche Bank</p>
+        <p class="lst-body">Voor WO-studenten in de eindfase van een master, bij voorkeur algemene economie, met bovengemiddelde studieresultaten. Combineerbaar met je scriptie.</p>
+        <p class="meta">Amsterdam · ook een variant Risk Management beschikbaar</p>
+        <a class="src" href="https://www.banken.nl/stages/1705/de-nederlandsche-bank/meewerkstage-afstudeerstage-economisch-beleid">vacaturepagina →</a>
+      </article>
+
+      <article class="lst kern">
+        <div class="lst-top">
+          <h4>Onderzoeksstage Centraal Planbureau</h4>
+          <span class="chip doorlopend">Doorlopend werven</span>
+        </div>
+        <p class="lst-org">Centraal Planbureau · Den Haag</p>
+        <p class="lst-body">Het CPB zoekt continu stagiairs en is er expliciet over dat het niet om een scriptiestage hóéft te gaan — een meewerkstage kan gewoon. Je werkt aan kwantitatief economisch onderzoek of draait mee in beleidsdossiers. Gevraagd wordt een MSc-student met interesse in economie en beleid die verschillende studies kan samenbrengen en er de economische kern uit haalt.</p>
+        <p class="meta"><b>EZPB-2025-0008</b> · €800 bruto p/m bij 40 u · minimaal 3 mnd · hybride, min. 2 dagen op kantoor · kwantitatieve studie (economie, econometrie, wiskunde of natuurkunde)</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/vacatures/onderzoeksstage-centraal-planbureau-EZPB-2025-0008">vacaturepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>Open sollicitatie: stage of werkstudentschap</h4>
+          <span class="chip doorlopend">Doorlopend</span>
+        </div>
+        <p class="lst-org">Autoriteit Financiële Markten · Amsterdam, Vijzelgracht</p>
+        <p class="lst-body">De AFM neemt doorlopend open sollicitaties aan en plaatst je op basis van interesse en opleiding. Het werk: toezichtonderzoek of beleidsvragen ondersteunen, marktdata en gedragspatronen analyseren, memo's en intern advies voorbereiden. Duur drie maanden of langer. Dit is de manier om binnen te komen buiten de vacaturekalender om.</p>
+        <p class="meta">Solliciteren via werkenbijdeafm.recruitee.com · min. 3 mnd</p>
+        <a class="src" href="https://werkenbijdeafm.recruitee.com/o/standaard-32">open sollicitatie →</a>
+      </article>
+
+      <article class="lst">
+        <div class="lst-top">
+          <h4>Stage Public &amp; International Affairs</h4>
+          <span class="chip open">Geplaatst</span>
+        </div>
+        <p class="lst-org">Autoriteit Financiële Markten · afdeling Public and Regulatory Affairs</p>
+        <p class="lst-body">Werken aan zowel de nationale public affairs als de internationale dossiers van de toezichthouder. Beleidsmatig-institutioneel eerder dan kwantitatief.</p>
+        <p class="meta">Amsterdam</p>
+        <a class="src" href="https://www.afm.nl/nl-nl/werken-bij-de-afm/vacatures/stage-public---international-affairs--34181">vacaturepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>Stage Directie Toezicht Energie</h4>
+          <span class="chip doorlopend">Doorlopend</span>
+        </div>
+        <p class="lst-org">Autoriteit Consument &amp; Markt · Den Haag</p>
+        <p class="lst-body">De ACM heeft ruim vijfhonderd medewerkers en een sterke economenpoot — mededingings- en reguleringseconomie. Directie Toezicht Energie neemt stagiairs voor minimaal drie maanden. Voor andere directies loont een open sollicitatie.</p>
+        <p class="meta">min. 3 mnd</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/organisaties/ministerie-van-economische-zaken/autoriteit-consument-en-markt">organisatiepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>Stages Nationale Rekeningen en macro-economische statistiek</h4>
+          <span class="chip doorlopend">Doorlopend</span>
+        </div>
+        <p class="lst-org">Centraal Bureau voor de Statistiek · Den Haag / Heerlen</p>
+        <p class="lst-body">Het CBS heeft een eigen stageproces met een centraal loket. Concrete voorbeelden uit de huidige lichting: een nowcastingmodel voor het bbp, en een R-package voor de Nationale Rekeningen. Voor macro-economie met de handen in de data is dit een sterke, ondergewaardeerde plek.</p>
+        <p class="meta">Aanmelden via <b>CBSStages@cbs.nl</b> · vermeld periode, type stage, leerdoelen en eisen van je opleiding</p>
+        <a class="src" href="https://www.cbs.nl/nl-nl/over-ons/cbs-als-werkgever/stageproces">stageproces →</a>
+      </article>
+
+      <article class="lst">
+        <div class="lst-top">
+          <h4>Startersprogramma Economen Generale Thesaurie</h4>
+          <span class="chip cyclus">Ronde 2026 gesloten</span>
+        </div>
+        <p class="lst-org">Ministerie van Financiën · Generale Thesaurie</p>
+        <p class="lst-body">Geen stage maar een traineeship: je werkt in vier van de vijf directies van de Generale Thesaurie aan financieel-economische vraagstukken. De ronde die per 1 september 2026 een afgeronde WO-master eiste is gesloten. Noteer dit als je landingsplek ná je studie — en als extra reden om je stage bij Financiën te lopen.</p>
+        <p class="meta">Sollicitatieperiode gesloten · volgende ronde naar verwachting voorjaar 2027</p>
+        <a class="src" href="https://www.werkenvoornederland.nl/starters/traineeships/startersprogramma-economen-bij-de-generale-thesaurie">programmapagina →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ BANKEN ============ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">Banken — macro en publieke economie</span>
+      <h2>Economische bureaus van banken</h2>
+    </div>
+    <p class="sec-intro">De economische bureaus van de grootbanken zijn klein en werven onregelmatig; ze schrijven zelden een stage uit met een startdatum erbij en werken liever met een beschikbaarheidsperiode die je zelf opgeeft. Dat is in jouw voordeel: je kunt nu al schrijven dat je vanaf januari beschikbaar bent.</p>
+
+    <div class="listings">
+
+      <article class="lst kern">
+        <div class="lst-top">
+          <h4>Economic Bureau Internship (Group Economics)</h4>
+          <span class="chip doorlopend">Doorlopend</span>
+        </div>
+        <p class="lst-org">ABN AMRO · Economisch Bureau, Amsterdam</p>
+        <p class="lst-body">Het Economisch Bureau doet economisch onderzoek voor de hele bank. Je verwerkt ruwe data, maakt datasets analyseklaar, doet kwalitatieve en kwantitatieve analyses en publiceert je bevindingen. Bij de aanmelding geef je zelf je beschikbaarheidsperiode op — schrijf daar dus expliciet <em>januari 2027 – juni 2027</em> neer. Let op: de vacature is geformuleerd rond een scriptie-onderzoek; als jij een zuivere meewerkstage zoekt, benoem dat.</p>
+        <p class="meta">Amsterdam · 4–6 mnd · laptop, reiskosten, stagevergoeding · geldige werkvergunning of stageovereenkomst vereist</p>
+        <a class="src" href="https://www.werkenbijabnamro.nl/en/vacancy/8375/economic-bureau-internship">vacaturepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>Stage data en onderzoek — Sector Research</h4>
+          <span class="chip doorlopend">Doorlopend</span>
+        </div>
+        <p class="lst-org">ABN AMRO · Sector Research, Amsterdam</p>
+        <p class="lst-body">De sectorkant van hetzelfde onderzoeksbureau. Kan voltijd of deeltijd vanaf zestien uur, wat handig is als je nog vakken hebt lopen.</p>
+        <p class="meta">Amsterdam · voltijd of deeltijd (min. 16 u)</p>
+        <a class="src" href="https://www.banken.nl/stages/11616/abn-amro/stage-data-en-onderzoek-sector-research-voltijd-of-deeltijd-minimaal-16u-amsterdam">vacaturepagina →</a>
+      </article>
+
+      <article class="lst">
+        <div class="lst-top">
+          <h4>RaboResearch en ING Research</h4>
+          <span class="chip verwacht">Geen open stage gevonden</span>
+        </div>
+        <p class="lst-org">Rabobank · ING</p>
+        <p class="lst-body">Beide huizen hebben een serieuze macro-economische onderzoekstak — RaboResearch Global Economics &amp; Markets is zelfs partner van CEPR — maar op dit moment vind ik geen uitgeschreven stage bij een van beide. Voor deze twee is een open sollicitatie of een gerichte mail aan een econoom van het team de realistische route. Ik blijf hierop scannen.</p>
+        <p class="meta">Utrecht · Amsterdam</p>
+        <a class="src" href="https://cepr.org/about/partners/raboresearch-global-economics-markets">RaboResearch →</a>
+      </article>
+
+      <article class="lst">
+        <div class="lst-top">
+          <h4>Meewerk- en afstudeerstages</h4>
+          <span class="chip doorlopend">Doorlopend</span>
+        </div>
+        <p class="lst-org">NWB Bank · Den Haag</p>
+        <p class="lst-body">De Nederlandse Waterschapsbank financiert de publieke sector en boekte recent een recordportefeuille. Klein huis, dus weinig plekken, maar publieke financiering in de zuiverste vorm. BNG Bank is het equivalent voor gemeenten en provincies; daar vond ik geen actuele stage. Bij het Nederlands Investerings Agentschap (dat samenwerkt met BNG, NWB en de EIB) staat op dit moment alleen een communicatiestage open.</p>
+        <p class="meta">NWB Den Haag · BNG Den Haag · NIA</p>
+        <a class="src" href="https://www.banken.nl/bank/nwb-bank/stages">stages NWB →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ CONSULTANCY ============ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">Adviesbureaus — economisch onderzoek en publieke sector</span>
+      <h2>Consultancy</h2>
+    </div>
+    <p class="sec-intro">Twee smaken die allebei bij je passen: de economische onderzoeksbureaus die in opdracht van ministeries werken (SEO, Ecorys, Rebel), en de publieke-sectorpraktijken van de grote kantoren. De eerste groep staat inhoudelijk dichter bij het beleidswerk dat je bij een ministerie zou doen.</p>
+
+    <div class="listings">
+
+      <article class="lst kern">
+        <div class="lst-top">
+          <h4>Meeloopstage Economics</h4>
+          <span class="chip doorlopend">Start februari en september</span>
+        </div>
+        <p class="lst-org">PwC · Advisory, Strategy-team, Amsterdam</p>
+        <p class="lst-body">Van de grote kantoren is dit qua timing de beste treffer: het programma start twee keer per jaar, in februari en in september. Gericht op studenten die aan een master economie, econometrie of wiskunde beginnen, bezig zijn of die bijna afronden. Er is daarnaast een afstudeerstage Consulting Finance.</p>
+        <p class="meta">Amsterdam · instroom februari en september · MSc economie / econometrie / wiskunde</p>
+        <a class="src" href="https://www.consultancy.nl/stages/709/pwc/meeloopstage-economics">vacaturepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>Stage consultancy in het publieke domein</h4>
+          <span class="chip open">Geplaatst</span>
+        </div>
+        <p class="lst-org">Berenschot · adviesgroep Openbaar Bestuur, Utrecht</p>
+        <p class="lst-body">Berenschot zoekt masterstudenten voor de adviesgroep Openbaar Bestuur, met startdatum in overleg — wat betekent dat januari bespreekbaar is. Er loopt daarnaast een aparte stage digitale transformatie in het openbaar bestuur en een variant zorg, onderwijs en sociaal domein.</p>
+        <p class="meta">Utrecht · startdatum in overleg · MSc</p>
+        <a class="src" href="https://www.berenschot.nl/vacatures/stage-consultancy-in-het-publieke-domein">vacaturepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>Stagiair adviespraktijk publieke sector</h4>
+          <span class="chip verwacht">Ronde jan/feb verwacht</span>
+        </div>
+        <p class="lst-org">Andersson Elffers Felix · Utrecht</p>
+        <p class="lst-body">AEF werft in rondes van vier tot zes maanden en zoekt bachelor- of masterstudenten met aantoonbare maatschappelijke activiteiten en een heldere motivatie voor publiek advieswerk. De vorige ronde liep februari–juni, dus de ronde die jij wilt is precies hun ritme. De uitvraag verschijnt doorgaans enkele maanden vooraf.</p>
+        <p class="meta">Utrecht · 4–6 mnd · HBO/WO bachelor of master</p>
+        <a class="src" href="https://www.aef.nl/werken-bij/aef-zoekt-stagiairs">stagepagina →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>Economisch onderzoek in opdracht van ministeries</h4>
+          <span class="chip verwacht">Vacaturepagina volgen</span>
+        </div>
+        <p class="lst-org">SEO Economisch Onderzoek · Amsterdam</p>
+        <p class="lst-body">Wetenschappelijk onderzoeksinstituut dat economisch onderzoek doet voor ministeries, internationale bedrijven en de Europese Commissie. Onafhankelijk, maar verbonden aan de UvA — opgericht in 1949 vanuit de economische faculteit. Inhoudelijk het dichtst bij beleidseconomie van alle adviesbureaus in dit overzicht. Geen doorlopende stagepagina, dus de vacaturepagina is het adres om te volgen.</p>
+        <p class="meta">Amsterdam · Roetersstraat</p>
+        <a class="src" href="https://www.seo.nl/en/vacancies/">vacatures →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>Economisch onderzoek publieke sector</h4>
+          <span class="chip verwacht">Vacaturepagina volgen</span>
+        </div>
+        <p class="lst-org">Ecorys · Rotterdam</p>
+        <p class="lst-body">Opgericht in 1929 als het Nederlands Economisch Instituut, nu een van de grotere onderzoeks- en adviesbureaus voor complexe maatschappelijke vraagstukken in de publieke sector. Werkt veel voor departementen en de Europese Commissie.</p>
+        <p class="meta">Rotterdam</p>
+        <a class="src" href="https://www.consultancy.nl/adviesbureaus/ecorys/onderzoek/thema/economie">profiel →</a>
+      </article>
+
+      <article class="lst sterk">
+        <div class="lst-top">
+          <h4>Financieel-economisch advies publiek-privaat</h4>
+          <span class="chip verwacht">Vacaturepagina volgen</span>
+        </div>
+        <p class="lst-org">Rebel · Rotterdam</p>
+        <p class="lst-body">Ruim 250 mensen, kantoren in Rotterdam, Amsterdam, Antwerpen, Düsseldorf, Washington, Johannesburg en Nairobi. Adviseert, investeert en realiseert op het snijvlak van publiek en privaat: infrastructuur, mobiliteit, gebiedsontwikkeling, zorg, onderwijs, water en duurzame energie. Sterk financieel-economisch profiel. Stages staan niet standaard uitgeschreven; een open sollicitatie is hier gebruikelijk.</p>
+        <p class="meta">Rotterdam</p>
+        <a class="src" href="https://www.consultancy.nl/vacatures/187739/rebel/financieel-economisch-adviseur-strategische-projecten">profiel →</a>
+      </article>
+
+      <article class="lst">
+        <div class="lst-top">
+          <h4>Economic Advisory</h4>
+          <span class="chip verwacht">Geen NL-stage gevonden</span>
+        </div>
+        <p class="lst-org">Deloitte · Amsterdam</p>
+        <p class="lst-body">Deloitte's Economic Advisory-praktijk telt meer dan veertig economen, data scientists en engineers — inhoudelijk precies jouw hoek. Voor Nederland vind ik nu geen uitgeschreven stage voor januari 2027; wel plaatst de Franse vestiging een zesmaandsstage mededingingseconomie per januari 2027, wat laat zien dat het netwerk in dit seizoen werft. Blijft op de scanlijst.</p>
+        <p class="meta">Amsterdam · EY en KPMG hebben vergelijkbare publieke-sectorpraktijken zonder actuele economiestage</p>
+        <a class="src" href="https://www.consultancy.nl/stages">stageoverzicht consultancy.nl →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ ACTIE ============ -->
+  <div class="actie">
+    <h2>Wat ik nu zou doen</h2>
+    <p>Het grootste risico in deze zoektocht is niet dat je iets mist, maar dat je wacht tot de vacatures verschijnen. Bij de helft van deze organisaties komt de plek er via een open sollicitatie, niet via een vacature.</p>
+    <ol class="steps">
+      <li>
+        <div>
+          <h4>Stuur deze week de open sollicitaties uit</h4>
+          <p>DNB, CPB, AFM en CBS werven doorlopend en hoeven geen vacature open te hebben. Noem in alle vier expliciet je beschikbaarheid vanaf januari of februari 2027 en de gewenste duur.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>Zet DNB bovenaan, met een deadline in je agenda</h4>
+          <p>Het EBO-stageprogramma heeft een instroom per 1 februari en selecteert in groepen. Dat is de meest concrete januari/februari-plek in dit hele overzicht, en de werving daarvoor loopt in het najaar. Ga niet wachten tot december.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>Mail de IRF en het Agentschap rechtstreeks</h4>
+          <p>De twee sterkste ministeriestages hebben vacaturenummers uit 2025. Of ze nu open staan of niet, de secties zelf zijn er nog. Een korte mail met de vraag of er voor het voorjaar van 2027 plek is, kost je niets en zet je op de lijst voordat de vacature verschijnt.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>Ga naar de stagedag van Financiën</h4>
+          <p>Eén dag binnen bij Korte Voorhout 7 levert je namen op waar je later naar kunt verwijzen. Bij het Rijk is dat aantoonbaar effectiever dan een koude sollicitatie via het portaal.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>Regel de VOG-doorlooptijd vooraf</h4>
+          <p>Een stage bij het Rijk vraagt een screening, en bij Financiën en DNB is die niet triviaal. Reken vanaf de toezegging op enkele weken. Wie in december pas begint, start niet op 1 februari.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <h3>Over de betrouwbaarheid van dit overzicht</h3>
+    <p>Deze editie is samengesteld met zoekmachineresultaten. De directe toegang tot werkenvoornederland.nl, werkenbijdnb.nl, cpb.nl en de recruitmentportalen is in deze omgeving geblokkeerd, dus ik heb de <em>actuele status</em> van individuele vacatures niet één voor één op de bronpagina kunnen controleren.</p>
+    <p>Praktisch betekent dat: de <strong>inhoud</strong> van de beschreven stages (taken, vergoeding, duur, eisen) komt uit de vacatureteksten zelf en is betrouwbaar. Of een specifieke vacature <strong>vandaag nog open staat</strong>, moet je op de gelinkte pagina zelf zien. Het vacaturenummer is daarbij je beste aanwijzing: bij het Rijk verwijst het jaartal in de code naar het jaar van plaatsing, dus FIN-2026-… is vers en FIN-2023-… is een terugkerende of gearchiveerde plaatsing.</p>
+    <p>Waar ik niets kon vinden, staat dat er ook — bij RaboResearch, ING Research, BNG en Deloitte Nederland. Dat is een bevinding, geen weglating.</p>
+  </div>
+
+  <footer>
+    <h3>Bronnen</h3>
+    <ul class="srcs">
+      <li><a href="https://www.werkenvoornederland.nl/starters/stages">Werken voor Nederland — stages bij het Rijk</a></li>
+      <li><a href="https://www.werkenbijdeoverheid.nl/stages">Werken bij de Overheid</a></li>
+      <li><a href="https://www.banken.nl/stages/bank/de-nederlandsche-bank">Banken.nl — stages DNB</a></li>
+      <li><a href="https://www.cpb.nl/en/working-at-the-cpb">CPB — werken bij het CPB</a></li>
+      <li><a href="https://www.afm.nl/nl-nl/werken-bij-de-afm/stagelopen">AFM — stagelopen</a></li>
+      <li><a href="https://www.cbs.nl/nl-nl/over-ons/cbs-als-werkgever/stageproces">CBS — stageproces</a></li>
+      <li><a href="https://www.werkenbijabnamro.nl/stages">ABN AMRO — stages</a></li>
+      <li><a href="https://www.consultancy.nl/stages">Consultancy.nl — stages</a></li>
+      <li><a href="https://www.berenschot.nl/vacatures">Berenschot — vacatures</a></li>
+      <li><a href="https://www.seo.nl/en/vacancies/">SEO Economisch Onderzoek</a></li>
+      <li><a href="https://www.p-direkt.nl/informatie-rijkspersoneel-2020/mijn-werk/loopbaan-en-ontwikkeling/specifieke-doelgroepen/stage-informatie-voor-stagiairs">P-Direkt — stageregeling Rijk</a></li>
+    </ul>
+    <p class="sig">Stagemonitor Q1 2027 · editie 1 van 28 augustus 2026 · vernieuwt elke drie dagen</p>
+  </footer>
+
+</div>

@@ -60,6 +60,11 @@ wisselen.
 referentie voor de opmaak. Die dateert van vóór het feitje van de dag, dus die
 sectie ontbreekt er nog in.
 
+## Andere routines in deze repo
+
+- [Stagemonitor Q1 2027](STAGEMONITOR.md) — driedaags overzicht van
+  financieel-economische meewerkstages, `trig_01Tg5kLWCUnkmeLoyxFgpsvM`.
+
 ## Uitgezette Routine
 
 `trig_01Tef4sCdDjHCN9CcsfKuWQt` ("Morning news brief", dagelijks 9:00) is de
